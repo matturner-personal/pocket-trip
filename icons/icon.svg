@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="c"><rect width="1024" height="1024"/></clipPath>
+    <radialGradient id="glow" cx="512" cy="300" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6cf" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff6cf" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="spark" viewBox="-10 -10 20 20"><path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" fill="#f4b73e"/></symbol>
+  </defs>
+  <g clip-path="url(#c)">
+    <!-- tricolore -->
+    <rect x="0" y="0" width="342" height="1024" fill="#2b4fa6"/>
+    <rect x="341" y="0" width="342" height="1024" fill="#f7f2e8"/>
+    <rect x="682" y="0" width="342" height="1024" fill="#e0454b"/>
+    <rect x="341" y="0" width="342" height="700" fill="url(#glow)"/>
+    <!-- Eiffel Tower -->
+    <g fill="#1d2b4c">
+      <rect x="505" y="58" width="14" height="60" rx="5"/>
+      <path d="M498 112 H526 L548 318 H476 Z"/>
+      <rect x="458" y="314" width="108" height="20" rx="5"/>
+      <path d="M474 334 H550 L598 468 H426 Z"/>
+      <rect x="406" y="462" width="212" height="24" rx="6"/>
+      <path d="M418 486 H606 L676 690 H588 Q512 556 436 690 H348 Z"/>
+    </g>
+    <use href="#spark" x="438" y="150" width="34" height="34"/>
+    <use href="#spark" x="560" y="210" width="26" height="26"/>
+    <use href="#spark" x="566" y="96" width="22" height="22"/>
+    <use href="#spark" x="420" y="262" width="22" height="22"/>
+
+    <!-- a pushchair on the bridge -->
+    <rect x="0" y="850" width="1024" height="174" fill="#1d2b4c"/><g transform="translate(512 806)" fill="none" stroke="#f4b73e" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M-96 -70h150a75 75 0 0 1-150 0ZM54 -70a75 75 0 0 0-75-75v75" fill="#f4b73e"/><path d="M54 -70l52-52h34M-70 -4l84 62M30 -4l-84 62"/><circle cx="-66" cy="72" r="20" fill="#1d2b4c"/><circle cx="26" cy="72" r="20" fill="#1d2b4c"/></g>
+  </g>
+</svg>
