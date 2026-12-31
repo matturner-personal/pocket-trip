@@ -1,7 +1,7 @@
 {
-  "name": "Paris Plan",
-  "short_name": "Paris Plan",
-  "description": "Three winter days in Paris with a pushchair.",
+  "name": "Pocket Trip",
+  "short_name": "Pocket Trip",
+  "description": "A whole trip in your pocket. The example is three winter days in Paris with a pushchair.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

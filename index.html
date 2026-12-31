@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Paris Plan</title>
-<meta name="description" content="Three winter days in Paris with a pushchair: a map, timings, food and how to pay for every ride. Set your own dates.">
+<title>Pocket Trip</title>
+<meta name="description" content="A whole trip in your pocket: a map, timings, food and how to pay for every ride. The example is three winter days in Paris with a pushchair.">
 <meta name="theme-color" content="#0f3a82">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -12,10 +12,10 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Paris Plan">
+<meta name="apple-mobile-web-app-title" content="Pocket Trip">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta property="og:title" content="Paris Plan">
-<meta property="og:description" content="Our stroller-friendly Paris plan, 26–28 Nov 2026.">
+<meta property="og:title" content="Pocket Trip">
+<meta property="og:description" content="A whole trip in your pocket. The example is three winter days in Paris with a pushchair.">
 <meta property="og:image" content="icons/icon-512.png">
 <style>
 /* A métro line diagram: white page, one red line down the day, stations as stops.
@@ -192,7 +192,7 @@ body[data-day=tickets] .mapcol{display:none}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><h1>Paris Plan</h1><p id="when">Three winter days with a pushchair</p></div></div>
+  <div class="brand"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><h1>Pocket Trip</h1><p id="when">Example: three days in Paris</p></div></div>
   <p class="install" id="install"><span id="installText">Add this to your home screen: tap Share, then <b>Add to Home Screen</b>. It works offline too.</span><button id="installBtn" type="button">Got it</button></p>
 </header>
 <div class="wrap" id="wrap">
@@ -206,13 +206,13 @@ body[data-day=tickets] .mapcol{display:none}
   <section id="list"></section>
 </div>
 <nav class="tabs" id="tabs" aria-label="Days and tips"></nav>
-<script src="demo.js" data-key="paris-plan" data-text="A demo plan. Set your own dates and hotel under Ideas."></script>
+<script src="demo.js" data-key="pocket-trip" data-text="Paris is the example. Set your own dates and hotel under Ideas."></script>
 <script>
 {
 const COS=Math.cos(48.86*Math.PI/180),K=10000,LAT1=48.895,LNG0=2.27;
 const P=(lat,lng)=>[(lng-LNG0)*COS*K,(LAT1-lat)*K];
 // What a visitor sets for themselves: when they arrive and where they stay. Kept on the phone only.
-const MINE='paris-plan.trip';let trip={};try{trip=JSON.parse(localStorage.getItem(MINE)||'{}')||{}}catch(e){}
+const MINE='pocket-trip.trip';let trip={};try{trip=JSON.parse(localStorage.getItem(MINE)||'{}')||{}}catch(e){}
 const HOTEL={lat:48.8757,lng:2.3283,q:trip.hotel||'Gare Saint-Lazare, Paris'};
 const H=o=>Object.assign({lat:HOTEL.lat,lng:HOTEL.lng,q:HOTEL.q,hotel:1},o);
 
@@ -486,14 +486,14 @@ function ticketCard(){return`<div class="card"><h3>Before you go (5 minutes)</h3
  <p>Paper tickets are no longer sold, buses don't take cash, and a bus ticket isn't valid on the metro. Free with no booking: Galeries Lafayette, the Christmas markets, the Champs-Élysées, the outside of the Arc, the Tuileries, the Louvre courtyard and the Eiffel Tower sparkle.</p></div>`}
 
 const TODO=['Message the hotel to hold bags before check-in and after check-out','Book a free Notre-Dame slot for the second day, around 11:15 (notredamedeparis.fr or the app)','Check the forecast the day before. Late November is usually between 2 and 9°C','In the Bonjour RATP app, load 3 Bus-Tram tickets and 1 Metro-Train-RER ticket on each adult\'s phone','Pack a footmuff, rain cover, hats, mittens and hand warmers'];
-function extras(){let done={};try{done=JSON.parse(localStorage.getItem('paris-plan.todo')||'{}')}catch(e){}
+function extras(){let done={};try{done=JSON.parse(localStorage.getItem('pocket-trip.todo')||'{}')}catch(e){}
  return`<form class="card mine" id="mine"><h3>Make it yours</h3><p>The days, the tabs and the “now” line follow your dates. The hotel is used for directions. Both stay on this phone.</p>
  <label>First day<input type="date" name="start" value="${okDate(trip.start)?trip.start:''}"></label><label>Hotel address<input type="text" name="hotel" autocomplete="off" placeholder="Street and postcode" value="${String(trip.hotel||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}"></label>
  <button type="submit">Save</button> <span role="status" id="mineSaid"></span></form>
  <div class="card check"><h3>Before you go</h3>${TODO.map((t,i)=>`<label class="${done[i]?'done':''}"><input type="checkbox" data-k="${i}" ${done[i]?'checked':''}><span>${t}</span></label>`).join('')}</div>`}
 function bindMine(){const f=$('#mine');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();trip={start:f.start.value,hotel:f.hotel.value.trim()};try{localStorage.setItem(MINE,JSON.stringify(trip))}catch(e){}
   HOTEL.q=trip.hotel||'Gare Saint-Lazare, Paris';DAYS.forEach(d=>d.steps.forEach(p=>{if(p.hotel)p.q=HOTEL.q}));setDates();drawTabs();setDay(day.id);$('#mineSaid').textContent='Saved.'})}
-function bindChecks(){bindMine();list.querySelectorAll('.check input').forEach(c=>c.addEventListener('change',()=>{let d={};try{d=JSON.parse(localStorage.getItem('paris-plan.todo')||'{}')}catch(e){}d[c.dataset.k]=c.checked;c.parentElement.classList.toggle('done',c.checked);try{localStorage.setItem('paris-plan.todo',JSON.stringify(d))}catch(e){}}))}
+function bindChecks(){bindMine();list.querySelectorAll('.check input').forEach(c=>c.addEventListener('change',()=>{let d={};try{d=JSON.parse(localStorage.getItem('pocket-trip.todo')||'{}')}catch(e){}d[c.dataset.k]=c.checked;c.parentElement.classList.toggle('done',c.checked);try{localStorage.setItem('pocket-trip.todo',JSON.stringify(d))}catch(e){}}))}
 
 function nowBanner(){const n=parisNow(),el=$('#now');if(!el)return;el.classList.remove('on');if(!n||DATES[n.d]!==day.id)return;
  const s=day.steps;let cur=-1;s.forEach((p,i)=>{if(mins(p.t)<=n.m)cur=i});
@@ -504,7 +504,7 @@ function select(i,scroll){sel=sel===i&&!scroll?-1:i;list.querySelectorAll('.step
  drawMap();
  if(scroll&&sel>=0){const el=$('#s'+sel);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;el&&el.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}}
 
-const when=id=>dateOf(id)?say(dateOf(id),{weekday:'long',day:'numeric',month:'long'}):'Three winter days with a pushchair';
+const when=id=>dateOf(id)?say(dateOf(id),{weekday:'long',day:'numeric',month:'long'}):'Example: three days in Paris';
 function setDay(id){day=DAYS.find(d=>d.id===id)||DAYS[0];sel=-1;
  document.body.dataset.day=day.id;$('#when').textContent=when(day.id);tabs.querySelectorAll('button').forEach(b=>b.dataset.id===day.id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));render();fit();drawMap();
  if(location.hash.slice(1)!==day.id)history.replaceState(null,'','#'+day.id)}
@@ -520,11 +520,11 @@ addEventListener('hashchange',()=>{if(location.hash.slice(1)!==day.id)setDay(loc
 const n0=parisNow();setDay(location.hash.slice(1)||(n0&&DATES[n0.d])||'one');
 setInterval(nowBanner,60000);
 // install hint + offline support (only when hosted as a real site)
-try{const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let seen=false;try{seen=localStorage.getItem('paris-plan.install')==='1'}catch(e){}
+try{const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let seen=false;try{seen=localStorage.getItem('pocket-trip.install')==='1'}catch(e){}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),inFrame=window.top!==window.self,el=$('#install');
- let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!seen&&!inFrame){$('#installText').textContent='Install Paris Plan as an app. It works offline too.';$('#installBtn').textContent='Install';el.classList.add('on')}});
+ let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!seen&&!inFrame){$('#installText').textContent='Install Pocket Trip as an app. It works offline too.';$('#installBtn').textContent='Install';el.classList.add('on')}});
  if(ios&&!standalone&&!seen&&!inFrame)el.classList.add('on');
- $('#installBtn').onclick=async()=>{if(deferred){deferred.prompt();deferred=null}el.classList.remove('on');try{localStorage.setItem('paris-plan.install','1')}catch(e){}};
+ $('#installBtn').onclick=async()=>{if(deferred){deferred.prompt();deferred=null}el.classList.remove('on');try{localStorage.setItem('pocket-trip.install','1')}catch(e){}};
  if('serviceWorker' in navigator&&!inFrame&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }catch(e){}
 }

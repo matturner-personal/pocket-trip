@@ -1,33 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <defs>
-    <clipPath id="c"><rect width="1024" height="1024"/></clipPath>
-    <radialGradient id="glow" cx="512" cy="300" r="300" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff6cf" stop-opacity=".9"/>
-      <stop offset="1" stop-color="#fff6cf" stop-opacity="0"/>
-    </radialGradient>
-    <symbol id="spark" viewBox="-10 -10 20 20"><path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" fill="#f4b73e"/></symbol>
-  </defs>
-  <g clip-path="url(#c)">
-    <!-- tricolore -->
-    <rect x="0" y="0" width="342" height="1024" fill="#2b4fa6"/>
-    <rect x="341" y="0" width="342" height="1024" fill="#f7f2e8"/>
-    <rect x="682" y="0" width="342" height="1024" fill="#e0454b"/>
-    <rect x="341" y="0" width="342" height="700" fill="url(#glow)"/>
-    <!-- Eiffel Tower -->
-    <g fill="#1d2b4c">
-      <rect x="505" y="58" width="14" height="60" rx="5"/>
-      <path d="M498 112 H526 L548 318 H476 Z"/>
-      <rect x="458" y="314" width="108" height="20" rx="5"/>
-      <path d="M474 334 H550 L598 468 H426 Z"/>
-      <rect x="406" y="462" width="212" height="24" rx="6"/>
-      <path d="M418 486 H606 L676 690 H588 Q512 556 436 690 H348 Z"/>
-    </g>
-    <use href="#spark" x="438" y="150" width="34" height="34"/>
-    <use href="#spark" x="560" y="210" width="26" height="26"/>
-    <use href="#spark" x="566" y="96" width="22" height="22"/>
-    <use href="#spark" x="420" y="262" width="22" height="22"/>
-
-    <!-- a pushchair on the bridge -->
-    <rect x="0" y="850" width="1024" height="174" fill="#1d2b4c"/><g transform="translate(512 806)" fill="none" stroke="#f4b73e" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M-96 -70h150a75 75 0 0 1-150 0ZM54 -70a75 75 0 0 0-75-75v75" fill="#f4b73e"/><path d="M54 -70l52-52h34M-70 -4l84 62M30 -4l-84 62"/><circle cx="-66" cy="72" r="20" fill="#1d2b4c"/><circle cx="26" cy="72" r="20" fill="#1d2b4c"/></g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#2A6BD8"/><stop offset="1" stop-color="#164A9E"/></linearGradient><linearGradient id="p" x2="0" y2="1"><stop stop-color="#123E8A"/><stop offset="1" stop-color="#0C2C66"/></linearGradient><clipPath id="m"><path d="M124 158l88-34 88 34 88-34v196H124z"/></clipPath></defs>
+<path fill="url(#b)" d="M0 0h512v512H0z"/>
+<g transform="translate(256 256) scale(.93) translate(-256 -268)">
+<g clip-path="url(#m)"><path fill="#FBF6EA" d="M124 158l88-34v196h-88z"/><path fill="#E6DCC3" d="M212 124l88 34v162h-88z"/><path fill="#FBF6EA" d="M300 158l88-34v196h-88z"/>
+<path d="M112 238c30-18 66-20 100-4s58 20 88 4 62-20 100-6" fill="none" stroke="#7FB2F5" stroke-width="20"/></g>
+<g transform="translate(256 262) scale(1.62)"><path d="M0 0C-9-20-40-52-40-88a40 40 0 0 1 80 0C40-52 9-20 0 0Z" fill="#FF5B62"/><circle cy="-88" r="15.500" fill="#fff"/></g>
+<path fill="url(#p)" d="M100 268h312a12 12 0 0 1 12 12v90c0 44-24 64-60 75l-108 33-108-33c-36-11-60-31-60-75v-90a12 12 0 0 1 12-12z"/>
+<g fill="none" stroke="#F6C453" stroke-width="11" stroke-linecap="round"><path stroke-dasharray="20 23.330" d="M116 308h280"/><path stroke-dasharray="20 22" d="M266 443l88-27c28-9 42-22 42-50v-20M246 443l-88-27c-28-9-42-22-42-50v-20"/></g>
+</g>
 </svg>

@@ -1,8 +1,8 @@
-# Paris Plan
+# Pocket Trip
 
-Three winter days in Paris with a pushchair, on a hand-drawn map that works with no signal.
+A whole trip in your pocket, on a hand-drawn map that works with no signal. The example is three winter days in Paris with a pushchair.
 
-**[Open the demo](https://matturner-personal.github.io/demo/paris-plan/)** · [Read how it was made](https://matturner-personal.github.io/#paris-plan)
+**[Open the demo](https://matturner-personal.github.io/demo/pocket-trip/)** · [Read how it was made](https://matturner-personal.github.io/#pocket-trip)
 
 <p>
   <img src="docs/screens/1.webp" alt="Day one" width="240">
@@ -38,6 +38,10 @@ One HTML file, with the map drawn as SVG. No libraries and no map service.
 |---|---|
 | `index.html` | The whole app. `FOOD` holds the places to eat and `DAYS` holds the stops |
 | `sw.js` | Keeps the trip on the phone. Change its `VERSION` after an edit so installed copies update |
+
+## Another city
+
+Paris is the example. A different city needs its own stops, places to eat and tickets in `index.html`, and its own map drawing. The timings, days and layout stay the same.
 
 ## Good to know
 
